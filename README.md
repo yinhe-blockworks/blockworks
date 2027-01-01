@@ -3,7 +3,7 @@
 这是《方块造物：拼装工坊》的下载官网（GitHub Pages 版本）。
 
 - 在线访问：https://yinhe-blockworks.github.io/blockworks/
-- Android 安装包：[BlockWorks-v1.0.0.apk](./BlockWorks-v1.0.0.apk)（3,116,027 字节，SHA-256 `e11f02f198da6fc1a4cb0073ba50ebd234292426290bf036743ac869b84a8ab2`）
+- Android 安装包：[BlockWorks-v1.0.0.apk](./BlockWorks-v1.0.0.apk)（3,120,123 字节，SHA-256 `ce8771754cd14b5877bc569b0d6f5586c3a27520db844b85c595816e88cf007d`）
 - 版本：v1.0.0 · Android 8.0+ · 离线单人 · 横屏
 
 本仓库为纯静态站点（无构建步骤、无外部 CDN、无第三方脚本）。为便于通过 GitHub 网页上传，文件已扁平化放在根目录；完整站点源文件（`site/` 目录结构、品牌资产、验收报告、源码与 APK 打包工具）位于本地项目 `blockworks/`。
