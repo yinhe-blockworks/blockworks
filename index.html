@@ -1,0 +1,710 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>方块造物：拼装工坊｜3D 体素 DIY 工程沙盒 · 免费下载 Android</title>
+  <meta name="description" content="方块造物：拼装工坊是一款 3D 体素 DIY 工程沙盒：用 14 种零件搭出汽车、飞机、火箭和机器，接上自定义控制台与图形化编程器，在阳光草原上试跑、试飞、试喷火。v1.0.0 免费下载，Android 8.0+，离线单机。">
+  <meta name="theme-color" content="#8ED8F7">
+  <meta name="color-scheme" content="light">
+  <meta name="application-name" content="方块造物：拼装工坊">
+  <meta name="apple-mobile-web-app-title" content="方块造物">
+  <meta name="author" content="方块造物：拼装工坊">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="方块造物：拼装工坊">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="方块造物：拼装工坊｜把想象拼成会跑、会飞、会喷火的机器">
+  <meta property="og:description" content="3D 体素 DIY 工程沙盒，Android 免费下载。14 种零件、自定义控制台、四位数信号、图形化编程与真实物理，离线单人也能造个痛快。">
+  <!-- NOTE: GitHub Pages 部署后，建议把 og:image / twitter:image 换成完整的 https:// 绝对地址。 -->
+  <meta property="og:image" content="./og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="方块造物：拼装工坊——小方、飞机、越野车与火箭在阳光草地上">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="方块造物：拼装工坊｜3D 体素 DIY 工程沙盒">
+  <meta name="twitter:description" content="把想象拼成会跑、会飞、会喷火的机器。Android 8.0+ 免费下载，离线可玩。">
+  <meta name="twitter:image" content="./og-cover.png">
+  <link rel="icon" href="./favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="./favicon-64.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png">
+  <link rel="preload" as="image" href="./hero.png" type="image/png">
+  <link rel="stylesheet" href="./style.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <!-- Inline icon sprite: fully self-contained, no icon font or CDN. -->
+  <svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></symbol>
+      <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+      <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 4v15M6 13l6 6 6-6"/></symbol>
+      <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 20V5M6 11l6-6 6 6"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+      <symbol id="i-spark" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 1.5q2.3 8.2 10.5 10.5Q14.3 14.3 12 22.5 9.7 14.3 1.5 12 9.7 9.7 12 1.5Z"/></symbol>
+      <symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 2.5 21 7v10l-9 4.5L3 17V7l9-4.5ZM3 7l9 4.5L21 7M12 11.5V21.5"/></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="3"/><path d="M10.5 18h3"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.4 7.8 8 9 4.6-1.2 8-4 8-9V6l-8-3Z"/><path d="m8.7 12 2.2 2.2 4.4-4.4"/></symbol>
+      <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5M8.5 11h5M11 8.5v5"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M7 4v16l13-8Z"/></symbol>
+      <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 5 14h6l-1 8 8-12h-6l1-8Z"/></symbol>
+      <symbol id="i-prev" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+      <symbol id="i-next" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+      <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5C7 17 3 13.8 3 9.6 3 6.9 5 5 7.6 5c1.8 0 3.3 1 4.4 2.6C13.1 6 14.6 5 16.4 5 19 5 21 6.9 21 9.6c0 4.2-4 7.4-9 10.9Z"/></symbol>
+      <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3 11c1 .8 1 2 1 2h4s0-1.2 1-2a6 6 0 0 0-3-11Z"/></symbol>
+      <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3"/></symbol>
+    </defs>
+  </svg>
+
+  <header class="site-header" id="site-header">
+    <div class="container header__inner">
+      <a class="brand" href="#top" aria-label="方块造物：拼装工坊，回到顶部">
+        <img src="./logomark.svg" width="44" height="44" alt="">
+        <span class="brand__text">
+          <span class="brand__name">方块造物</span>
+          <span class="brand__sub">拼装工坊 · BLOCKWORKS</span>
+        </span>
+      </a>
+
+      <nav class="nav" id="primary-nav" aria-label="主导航">
+        <a class="nav__link" href="#features">好玩在哪</a>
+        <a class="nav__link" href="#gallery">先看画面</a>
+        <a class="nav__link" href="#howto">怎么玩</a>
+        <a class="nav__link" href="#install">安装说明</a>
+        <a class="nav__link" href="#faq">常见问题</a>
+      </nav>
+
+      <div class="header__actions">
+        <a class="btn btn--primary btn--small" href="./BlockWorks-v1.0.0.apk" download data-apk-link>
+          <svg aria-hidden="true"><use href="#i-download"/></svg>
+          <span>免费下载<span class="btn__label-long"> APK</span></span>
+        </a>
+        <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="打开导航菜单">
+          <svg class="icon-menu" aria-hidden="true"><use href="#i-menu"/></svg>
+          <svg class="icon-close" aria-hidden="true"><use href="#i-close"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============================ HERO ============================ -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <svg class="hero__sun" viewBox="0 0 180 180" aria-hidden="true">
+        <circle cx="90" cy="90" r="82" fill="#FFF4C8" opacity=".34"/>
+        <g stroke="#FFF6E3" stroke-width="11" stroke-linecap="round" opacity=".9">
+          <path d="M148 90h22M132 48l16-16M90 32V10M48 48 32 32M32 90H10M48 132l-16 16M90 148v22M132 132l16 16"/>
+        </g>
+        <circle cx="90" cy="90" r="48" fill="#FFE38F" stroke="#24344D" stroke-width="5"/>
+        <circle cx="90" cy="90" r="37" fill="#FFF1B3"/>
+        <path d="M71 77c7-11 21-17 35-12" fill="none" stroke="#FFF6E3" stroke-width="8" stroke-linecap="round" opacity=".9"/>
+      </svg>
+      <img class="hero__cloud hero__cloud--left" src="./cloud.svg" width="320" height="170" alt="" aria-hidden="true">
+      <img class="hero__cloud hero__cloud--mid" src="./cloud.svg" width="320" height="170" alt="" aria-hidden="true">
+
+      <div class="container hero__inner">
+        <div class="hero__copy">
+          <span class="hero__kicker"><span class="dot"></span>3D 体素 DIY 工程沙盒 · ANDROID</span>
+          <h1 class="hero__title" id="hero-title">
+            <span class="sr-only">方块造物：拼装工坊</span>
+            <img src="./logo.svg" width="980" height="300" alt="">
+          </h1>
+          <p class="hero__tagline">
+            <span class="line">把想象拼成</span>
+            <span class="line">会跑、会飞、<span class="swipe swipe--coral">会喷火</span>的机器</span>
+          </p>
+          <p class="hero__desc">
+            在 <strong>3D 体素工坊</strong>里用 14 种零件自由拼装，把亲手设计的机器开进阳光草原。接上控制台、拼好图形程序——然后看它跑起来、飞起来、喷出第一束火。
+          </p>
+          <div class="hero__actions">
+            <a class="btn btn--primary btn--lg" href="./BlockWorks-v1.0.0.apk" download data-apk-link>
+              <svg aria-hidden="true"><use href="#i-download"/></svg>
+              免费下载 APK
+            </a>
+            <a class="btn btn--ghost btn--lg" href="#features">
+              <svg aria-hidden="true"><use href="#i-arrow-down"/></svg>
+              查看玩法
+            </a>
+          </div>
+          <div class="hero__meta" aria-label="版本与设备信息">
+            <span class="meta-pill">v1.0.0</span>
+            <span class="meta-pill">Android 8.0+</span>
+            <span class="meta-pill">离线可玩</span>
+            <span class="meta-pill meta-pill--size">APK <span data-apk-size>大小以实际下载为准</span></span>
+          </div>
+          <p class="hero__apk-note" data-apk-note hidden></p>
+          <div class="hero__trust">
+            <span><svg aria-hidden="true"><use href="#i-check"/></svg>无需登录</span>
+            <span><svg aria-hidden="true"><use href="#i-phone"/></svg>横屏游玩</span>
+            <span><svg aria-hidden="true"><use href="#i-lock"/></svg>离线单人</span>
+            <span><svg aria-hidden="true"><use href="#i-heart"/></svg>免费下载</span>
+          </div>
+        </div>
+
+        <div class="hero__art-wrap">
+          <span class="hero__sticker hero__sticker--a"><svg aria-hidden="true"><use href="#i-cube"/></svg>14 种零件，造个大的</span>
+          <span class="hero__sticker hero__sticker--b"><svg aria-hidden="true"><use href="#i-bolt"/></svg>离线也能造</span>
+          <img class="hero__art" src="./hero.png" width="1400" height="1167" fetchpriority="high"
+               alt="方块机器人小方在草地上挥手，旁边停着一辆橙色越野车，天上有小飞机，右侧一枚火箭正在升空">
+        </div>
+      </div>
+
+      <svg class="hero__wave" viewBox="0 0 1440 82" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 48C180 10 340 2 548 20c218 19 368 62 588 52 144-7 230-30 304-46v56H0Z" fill="#FFF6E3"/>
+      </svg>
+    </section>
+
+    <!-- ============================ TICKER ============================ -->
+    <div class="ticker-band">
+      <div class="ticker" aria-label="游戏亮点速览">
+        <div class="ticker__track">
+          <div class="ticker__group">
+          <span class="ticker__item"><svg aria-hidden="true"><use href="#i-spark"/></svg>14 种零件自由拼装</span>
+          <span class="ticker__item"><svg aria-hidden="true"><use href="#i-spark"/></svg>自定义控制台 · 四位数信号</span>
+          <span class="ticker__item"><svg aria-hidden="true"><use href="#i-spark"/></svg>图形化编程器</span>
+          <span class="ticker__item"><svg aria-hidden="true"><use href="#i-spark"/></svg>重力 · 升力 · 阻力 · 摩擦</span>
+          <span class="ticker__item"><svg aria-hidden="true"><use href="#i-spark"/></svg>3 种胶水模式</span>
+          <span class="ticker__item"><svg aria-hidden="true"><use href="#i-spark"/></svg>储罐 · 管道 · 泵 · 喷射器</span>
+          <span class="ticker__item"><svg aria-hidden="true"><use href="#i-spark"/></svg>本地多世界 · 蓝图库</span>
+          <span class="ticker__item"><svg aria-hidden="true"><use href="#i-spark"/></svg>离线单人 · 无需登录</span>
+          </div>
+          <div class="ticker__group" aria-hidden="true">
+          <span class="ticker__item"><svg><use href="#i-spark"/></svg>14 种零件自由拼装</span>
+          <span class="ticker__item"><svg><use href="#i-spark"/></svg>自定义控制台 · 四位数信号</span>
+          <span class="ticker__item"><svg><use href="#i-spark"/></svg>图形化编程器</span>
+          <span class="ticker__item"><svg><use href="#i-spark"/></svg>重力 · 升力 · 阻力 · 摩擦</span>
+          <span class="ticker__item"><svg><use href="#i-spark"/></svg>3 种胶水模式</span>
+          <span class="ticker__item"><svg><use href="#i-spark"/></svg>储罐 · 管道 · 泵 · 喷射器</span>
+          <span class="ticker__item"><svg><use href="#i-spark"/></svg>本地多世界 · 蓝图库</span>
+          <span class="ticker__item"><svg><use href="#i-spark"/></svg>离线单人 · 无需登录</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================ FEATURES ============================ -->
+    <section class="section features" id="features" aria-labelledby="features-title">
+      <svg class="features__deco" viewBox="0 0 170 160" aria-hidden="true">
+        <g stroke="#24344D" stroke-width="5" stroke-linejoin="round">
+          <path d="M54 74 88 57l34 17-34 17Z" fill="#FFD166"/>
+          <path d="M54 74v32l34 17V91Z" fill="#FF9F43"/>
+          <path d="M122 74v32l-34 17V91Z" fill="#E47C26"/>
+          <path d="M109 34 133 22l24 12-24 12Z" fill="#8FE7DE"/>
+          <path d="M109 34v23l24 12V46Z" fill="#26C6B8"/>
+          <path d="M157 34v23l-24 12V46Z" fill="#149C93"/>
+        </g>
+        <path d="M22 35q2 8 10 10-8 2-10 10-2-8-10-10 8-2 10-10Z" fill="#FFD166" stroke="#24344D" stroke-width="3.5" stroke-linejoin="round"/>
+      </svg>
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow eyebrow--teal">Why Blockworks · 好玩在哪</span>
+            <h2 id="features-title">不只是搭积木，<br>是造一台<span class="mark">真的会动</span>的机器</h2>
+          </div>
+          <p class="section-head__lead">从第一块结构方块，到能跑、能飞、能编程的完整机器——真正好玩的，是每一个由你亲手接上的关节、泵和信号。</p>
+        </div>
+
+        <div class="features__grid">
+          <article class="feature reveal" style="--tint:#FFEBC2;--accent:#FF9F43;--delay:20ms">
+            <div class="feature__top">
+              <span class="feature__icon"><img src="./workshop.svg" width="55" height="55" alt=""></span>
+              <span class="feature__num">01</span>
+            </div>
+            <h3>3D 自由拼装</h3>
+            <p>走进 3D 体素工坊，14 种零件随便挑：结构方块、轴承、轮胎、机翼、喷射器……像搭积木一样，把脑洞一块块垒出来。</p>
+            <span class="feature__tag">14 种零件 · 自由拼装</span>
+          </article>
+
+          <article class="feature reveal" style="--tint:#D6F5F0;--accent:#26C6B8;--delay:70ms">
+            <div class="feature__top">
+              <span class="feature__icon"><img src="./console.svg" width="55" height="55" alt=""></span>
+              <span class="feature__num">02</span>
+            </div>
+            <h3>自定义控制台</h3>
+            <p>按钮、油门和摇杆全由你定位置、文字和四位数信号。靠近控制台就能接管机器；实体按钮和拉杆还能直接点，没设编号时直连所贴方块。</p>
+            <span class="feature__tag">四位数信号 · 实体按钮直控</span>
+          </article>
+
+          <article class="feature reveal" style="--tint:#DDEAFF;--accent:#4D96FF;--delay:120ms">
+            <div class="feature__top">
+              <span class="feature__icon"><img src="./programmer.svg" width="55" height="55" alt=""></span>
+              <span class="feature__num">03</span>
+            </div>
+            <h3>图形化编程器</h3>
+            <p>用「重复、如果 / 否则、等待、发送信号、轴承转 N 圈」拼出逻辑。程序由四位数信号触发，让机器按你的剧本动起来。</p>
+            <span class="feature__tag">积木式逻辑 · 信号触发</span>
+          </article>
+
+          <article class="feature reveal" style="--tint:#FFE5DD;--accent:#FF6B5E;--delay:170ms">
+            <div class="feature__top">
+              <span class="feature__icon"><img src="./physics.svg" width="55" height="55" alt=""></span>
+              <span class="feature__num">04</span>
+            </div>
+            <h3>真实物理</h3>
+            <p>重力、空气阻力、摩擦、升力与推力都会真实生效。机翼角度、轮胎尺寸、喷口位置，每一处改动都会改变它的跑法与飞法。</p>
+            <span class="feature__tag">重力 · 气动 · 摩擦 · 推力</span>
+          </article>
+
+          <article class="feature reveal" style="--tint:#FFF1CC;--accent:#C98B17;--delay:40ms">
+            <div class="feature__top">
+              <span class="feature__icon"><img src="./glue.svg" width="55" height="55" alt=""></span>
+              <span class="feature__num">05</span>
+            </div>
+            <h3>胶水与结构强度</h3>
+            <p>3 种胶水模式决定哪些方块粘成一体，半透明透视帮你看穿内部连接；冲击或推力超过极限时，受力点附近的方块会局部断开。</p>
+            <span class="feature__tag">3 种胶水模式 · 透视检查</span>
+          </article>
+
+          <article class="feature reveal" style="--tint:#D6F5F0;--accent:#0F8B82;--delay:90ms">
+            <div class="feature__top">
+              <span class="feature__icon"><img src="./fluid.svg" width="55" height="55" alt=""></span>
+              <span class="feature__num">06</span>
+            </div>
+            <h3>燃料与气动</h3>
+            <p>储罐、管道、泵和喷射器连成管路：接得上、泵得转、喷口前留净空。同朝向喷射器自动合并，最大 15×15×15；机翼提供被动升力。</p>
+            <span class="feature__tag">燃料管路 · 15×15×15 喷射器</span>
+          </article>
+
+          <article class="feature reveal" style="--tint:#DDEAFF;--accent:#4D96FF;--delay:140ms">
+            <div class="feature__top">
+              <span class="feature__icon"><img src="./docker.svg" width="55" height="55" alt=""></span>
+              <span class="feature__num">07</span>
+            </div>
+            <h3>对接拼大机器</h3>
+            <p>在工坊里先造小模块，再带进世界，用对接器把它们锁成一台大机器。对接器同时收到 ON 信号才锁合，还会顺手连通管路。</p>
+            <span class="feature__tag">模块化组装 · 信号锁合</span>
+          </article>
+
+          <article class="feature reveal" style="--tint:#E2F5D7;--accent:#4AA044;--delay:190ms">
+            <div class="feature__top">
+              <span class="feature__icon"><img src="./worlds.svg" width="55" height="55" alt=""></span>
+              <span class="feature__num">08</span>
+            </div>
+            <h3>多世界与蓝图库</h3>
+            <p>多个本地世界和蓝图库：世界与蓝图保存在本机，造过的机器随时载回工坊继续改；离线也能接着玩。</p>
+            <span class="feature__tag">本地多存档 · 蓝图收藏</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ GALLERY ============================ -->
+    <section class="section gallery" id="gallery" aria-labelledby="gallery-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow eyebrow--blue">In the Workshop · 先看画面</span>
+            <h2 id="gallery-title">把工坊搬进手机，<br>先看<span class="mark mark--teal">六个瞬间</span></h2>
+          </div>
+          <p class="section-head__lead">从第一块零件到第一次试飞，从半透明的胶水视野到一张张图形指令——这些都是在游戏里直接拍下的画面。</p>
+        </div>
+
+        <div class="gallery__grid">
+          <figure class="shot reveal" style="--c:#FFD166;--delay:20ms">
+            <a class="shot__media" href="./workshop.png" data-lightbox data-title="3D 拼装工坊"
+               data-caption="示例·四轮小车停在装配台上：14 种零件、3D 网格与胶水工具都在手边。" aria-label="放大查看：3D 拼装工坊">
+              <img src="./workshop.png" width="1600" height="900" loading="lazy" decoding="async"
+                   alt="实机截图：方块造物的 3D 拼装工坊里，一辆装着四个大轮胎的示例小车停在圆形网格装配台上，底部排列着 14 种零件，左侧是视角与胶水工具。">
+              <span class="shot__zoom"><svg aria-hidden="true"><use href="#i-search"/></svg>点开大图</span>
+            </a>
+            <figcaption>
+              <span class="shot__idx">01</span>
+              <h3>3D 拼装工坊</h3>
+               <p>14 种零件 + 3D 网格，在充满阳光的工坊里，把脑洞一块块搭成能用的蓝图；示例载具也能直接打开来改。</p>
+            </figcaption>
+          </figure>
+
+          <figure class="shot reveal" style="--c:#7FE5DB;--delay:70ms">
+            <a class="shot__media" href="./console.png" data-lightbox data-title="控制台操控"
+               data-caption="坐进示例小车的控制台：左右油门都由玩家自定义并绑定四位数信号编号。" aria-label="放大查看：控制台操控">
+              <img src="./console.png" width="1600" height="900" loading="lazy" decoding="async"
+                   alt="实机截图：第三人称控制台视角中，玩家坐在示例小车里，画面两侧是左右油门滑杆，当前都推到约 78%。">
+              <span class="shot__zoom"><svg aria-hidden="true"><use href="#i-search"/></svg>点开大图</span>
+            </a>
+            <figcaption>
+              <span class="shot__idx">02</span>
+              <h3>控制台操控</h3>
+               <p>靠近控制台接管机器，镜头自动锁定并跟随；按钮、油门、摇杆全部由你添加并逐一绑定信号编号。</p>
+            </figcaption>
+          </figure>
+
+          <figure class="shot reveal" style="--c:#FFB0A4;--delay:40ms">
+            <a class="shot__media" href="./machine.png" data-lightbox data-title="草地世界 · 示例小车"
+               data-caption="把蓝图放到草地上，走到车旁就会出现“操控控制台”提示。" aria-label="放大查看：草地世界与示例小车">
+              <img src="./machine.png" width="1600" height="900" loading="lazy" decoding="async"
+                   alt="实机截图：角色站在阳光草地的起点圆台上，面前是一辆装着四个黑色大轮胎和紫色控制台的示例小车，远处是燃料补给站和低多边形山丘。">
+              <span class="shot__zoom"><svg aria-hidden="true"><use href="#i-search"/></svg>点开大图</span>
+            </a>
+            <figcaption>
+              <span class="shot__idx">03</span>
+              <h3>草地世界 · 示例小车</h3>
+              <p>把蓝图放到草地上，走到旁边即可看到“操控控制台”提示；也可以把多个作品同时留在世界里。</p>
+            </figcaption>
+          </figure>
+
+          <figure class="shot reveal" style="--c:#A9C8FF;--delay:90ms">
+            <a class="shot__media" href="./blueprint.png" data-lightbox data-title="世界与蓝图库"
+               data-caption="每个世界都有自己的蓝图库；示例蓝图和自己造的作品都在这里，可放置、编辑或回收。" aria-label="放大查看：世界与蓝图库">
+              <img src="./blueprint.png" width="1600" height="900" loading="lazy" decoding="async"
+                   alt="实机截图：蓝图库侧边抽屉列出示例·喷射测试台、示例·编程转台、示例·四轮小车三个蓝图，以及草地上已放置的四轮小车和新建 DIY 作品入口。">
+              <span class="shot__zoom"><svg aria-hidden="true"><use href="#i-search"/></svg>点开大图</span>
+            </a>
+            <figcaption>
+              <span class="shot__idx">04</span>
+              <h3>世界与蓝图库</h3>
+               <p>每个世界自带蓝图库与示例蓝图；自己的作品保存后就能一键放置，旧实例保持不变，随时回工坊接着改。</p>
+            </figcaption>
+          </figure>
+
+          <figure class="shot reveal" style="--c:#FFCF8A;--delay:60ms">
+            <a class="shot__media" href="./programmer.png" data-lightbox data-title="图形化编程器"
+               data-caption="在真正的编程器里编辑示例·编程转台：信号 2101 触发后，先调速，再循环三次让轴承每次转 1 圈。" aria-label="放大查看：图形化编程器">
+              <img src="./programmer.png" width="1600" height="900" loading="lazy" decoding="async"
+                   alt="实机截图：编辑编程器弹窗，左侧是程序列表和示例程序按钮；右侧程序 1 的触发编号为 2101，包含轴承调速、重复执行 3 次、轴承转圈、等待和发送信号等图形化指令卡。">
+              <span class="shot__zoom"><svg aria-hidden="true"><use href="#i-search"/></svg>点开大图</span>
+            </a>
+            <figcaption>
+              <span class="shot__idx">05</span>
+              <h3>图形化编程器</h3>
+              <p>重复、如果 / 否则、等待、发送信号、轴承指令——像拼积木一样拼出机器人的剧本。</p>
+            </figcaption>
+          </figure>
+
+          <figure class="shot reveal" style="--c:#FFA75E;--delay:110ms">
+            <a class="shot__media" href="./structure.png" data-lightbox data-title="胶水与胶合组"
+               data-caption="胶水视野下所有方块半透明白色显示，同色连通的方块作为一个刚体整体计算重量和运动。" aria-label="放大查看：胶水与胶合组">
+              <img src="./structure.png" width="1600" height="900" loading="lazy" decoding="async"
+                   alt="实机截图：工坊进入胶水模式后的特殊视野，示例小车的方块变成半透明白色，薄雾青色的车身胶合组以彩色轮廓高亮，底部显示八种胶水颜色与框选/整体/切换三种模式。">
+              <span class="shot__zoom"><svg aria-hidden="true"><use href="#i-search"/></svg>点开大图</span>
+            </a>
+            <figcaption>
+              <span class="shot__idx">06</span>
+              <h3>胶水与胶合组</h3>
+              <p>半透明特写视野看清每一组胶水；同色且面对面连通的方块成为一个整体，胶水模式二还能一键把整片结构合成同色。</p>
+            </figcaption>
+          </figure>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============================ HOW TO PLAY ============================ -->
+    <section class="section howto" id="howto" aria-labelledby="howto-title">
+      <svg class="howto__deco" viewBox="0 0 150 150" aria-hidden="true">
+        <g stroke="#101B2D" stroke-width="5" stroke-linejoin="round">
+          <path d="M36 74 72 56l36 18-36 18Z" fill="#FFD166"/>
+          <path d="M36 74v34l36 18V92Z" fill="#FF9F43"/>
+          <path d="M108 74v34l-36 18V92Z" fill="#E47C26"/>
+          <path d="M86 28 108 17l22 11-22 11Z" fill="#7FE5DB"/>
+          <path d="M86 28v21l22 11V39Z" fill="#26C6B8"/>
+          <path d="M130 28v21l-22 11V39Z" fill="#149C93"/>
+        </g>
+      </svg>
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">How to Play · 怎么玩</span>
+            <h2 id="howto-title">四步开工，<br>从一块方块到<span class="mark">第一次试飞</span></h2>
+          </div>
+          <p class="section-head__lead">不用先学一整套说明书。先拼起来，开出去，再慢慢把控制台、信号和程序接上——你的第一台机器，十分钟就能动。</p>
+        </div>
+
+        <div class="steps">
+          <article class="step reveal" style="--tint:#FFE7AE;--c:#FF9F43;--delay:20ms">
+            <div class="step__head">
+              <span class="step__num">01<small>BUILD</small></span>
+              <span class="step__icon"><img src="./workshop.svg" width="39" height="39" alt=""></span>
+            </div>
+            <h3>造零件</h3>
+            <p>走进 3D 工坊，用 14 种零件拼出小模块：先搭个能跑的底盘，或者一架像模像样的飞机。</p>
+            <span class="step__tag">3D 工坊 · 自由拼装</span>
+          </article>
+
+          <article class="step reveal" style="--tint:#D6F5F0;--c:#26C6B8;--delay:70ms">
+            <div class="step__head">
+              <span class="step__num">02<small>PLACE</small></span>
+              <span class="step__icon"><img src="./worlds.svg" width="39" height="39" alt=""></span>
+            </div>
+            <h3>放进世界</h3>
+            <p>把蓝图带进阳光草原。走路、跳跃、切第一或第三人称，绕着自己的作品转两圈，再放上地面。</p>
+            <span class="step__tag">草原大陆 · 自由走动</span>
+          </article>
+
+          <article class="step reveal" style="--tint:#DDEAFF;--c:#4D96FF;--delay:120ms">
+            <div class="step__head">
+              <span class="step__num">03<small>CONNECT</small></span>
+              <span class="step__icon"><img src="./console.svg" width="39" height="39" alt=""></span>
+            </div>
+            <h3>接上控制台</h3>
+            <p>靠近控制台接管机器，镜头自动锁定。亲手布置按钮、油门和摇杆，给它们填上四位数信号编号。</p>
+            <span class="step__tag">自定义面板 · 四位数信号</span>
+          </article>
+
+          <article class="step reveal" style="--tint:#FFE0D8;--c:#FF6B5E;--delay:170ms">
+            <div class="step__head">
+              <span class="step__num">04<small>FLY</small></span>
+              <span class="step__icon"><img src="./docker.svg" width="39" height="39" alt=""></span>
+            </div>
+            <h3>拼大机器，去试飞</h3>
+            <p>用对接器把模块锁成一体，接好储罐、管道和泵，再给编程器安排一段程序——跑起来、飞起来、<span class="nowrap">喷火！</span></p>
+            <span class="step__tag">对接 · 编程 · 试飞</span>
+          </article>
+        </div>
+
+        <div class="howto__note reveal">
+          <svg aria-hidden="true"><use href="#i-heart"/></svg>
+          <p><strong>没有血条、没有饥饿值，也不会摔死。</strong>你只需要专心把机器造出来、开起来，顺便看它结实不结实。</p>
+          <div class="howto__chips">
+            <span class="mini-chip">第一 / 第三人称</span>
+            <span class="mini-chip">横屏游玩</span>
+            <span class="mini-chip">离线单人</span>
+          </div>
+        </div>
+
+        <div class="howto__actions reveal">
+          <a class="btn btn--primary btn--lg" href="./BlockWorks-v1.0.0.apk" download data-apk-link>
+            <svg aria-hidden="true"><use href="#i-download"/></svg>
+            免费下载 APK
+          </a>
+          <a class="btn btn--outline-light btn--lg" href="#install">
+            <svg aria-hidden="true"><use href="#i-phone"/></svg>
+            查看安装说明
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ INSTALL ============================ -->
+    <section class="section install" id="install" aria-labelledby="install-title">
+      <div class="container install__grid">
+        <div class="download-card reveal" id="download">
+          <span class="download-card__ribbon">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#24344D" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 5 14h6l-1 8 8-12h-6l1-8Z"/></svg>
+            FREE DOWNLOAD · 免费下载
+          </span>
+          <img class="download-card__mascot" src="./mascot.svg" width="420" height="440" alt="" aria-hidden="true">
+          <div class="download-card__head">
+            <img src="./logomark.svg" width="46" height="46" alt="">
+            <div>
+              <span class="download-card__kicker">BLOCKWORKS · DOWNLOAD TICKET</span>
+              <span class="download-card__brand">方块造物：拼装工坊</span>
+            </div>
+          </div>
+          <h3 class="display">准备好开工了吗？</h3>
+          <p class="download-card__desc">把 3D 工坊装进口袋。点一下下载安装包，离线也能造个痛快。</p>
+          <div class="download-card__chips">
+            <span class="download-chip"><svg aria-hidden="true"><use href="#i-phone"/></svg>Android 8.0+</span>
+            <span class="download-chip">横屏游玩</span>
+            <span class="download-chip">离线单人</span>
+            <span class="download-chip">免费下载</span>
+          </div>
+          <a class="btn btn--primary btn--block" href="./BlockWorks-v1.0.0.apk" download data-apk-link>
+            <svg aria-hidden="true"><use href="#i-download"/></svg>
+            免费下载 APK
+            <span class="btn__ver">v1.0.0</span>
+          </a>
+          <p class="apk-note" data-apk-note hidden></p>
+          <div class="download-card__meta">
+            <span>文件：BlockWorks-v1.0.0.apk</span>
+            <span>大小：<span data-apk-size>以实际下载为准</span></span>
+          </div>
+        </div>
+
+        <div class="install__content reveal">
+          <span class="eyebrow eyebrow--teal">Install · 安装说明</span>
+          <h2 id="install-title">装进手机，<br><span class="mark">只要四步</span></h2>
+          <p class="install__lead">v1.0.0 提供 Android APK，免费下载、离线可玩。安装前，先确认手机系统为 Android 8.0 或更高版本。</p>
+          <ol class="install-steps">
+            <li>
+              <span class="install-step__num" style="--tint:#FFE7AE">1</span>
+              <div>
+                <h3>下载安装包</h3>
+                <p>点击「免费下载 APK」，浏览器会保存 <strong>BlockWorks-v1.0.0.apk</strong> 到手机里。</p>
+              </div>
+            </li>
+            <li>
+              <span class="install-step__num" style="--tint:#D6F5F0">2</span>
+              <div>
+                <h3>允许安装未知应用</h3>
+                <p>打开下载好的文件。如果系统提示，请在设置中临时允许浏览器或文件管理器「安装未知应用」。</p>
+              </div>
+            </li>
+            <li>
+              <span class="install-step__num" style="--tint:#DDEAFF">3</span>
+              <div>
+                <h3>安装并横屏打开</h3>
+                <p>按提示完成安装，启动游戏后把手机横过来，就能进入 3D 工坊。</p>
+              </div>
+            </li>
+            <li>
+              <span class="install-step__num" style="--tint:#FFE0D8">4</span>
+              <div>
+                <h3>离线开造</h3>
+                <p>不需要登录，也不需要联网；世界、蓝图和进度都保存在本机。</p>
+              </div>
+            </li>
+          </ol>
+          <div class="install__req">
+            <svg aria-hidden="true"><use href="#i-shield"/></svg>
+            <p><strong>安装小提醒：</strong>“未知来源”是 Android 对第三方 APK 的常规保护提示，确认来源可信后再允许安装。v1.0.0 仅提供 Android APK，暂不支持 iPhone、电脑或网页版。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ FAQ ============================ -->
+    <section class="section faq" id="faq" aria-labelledby="faq-title">
+      <div class="container faq__grid">
+        <div class="faq__aside reveal">
+          <span class="eyebrow">FAQ · 常见问题</span>
+          <h2 id="faq-title">开工前，<br>你可能想问</h2>
+          <p class="faq__lead">关于联网、存档、设备和安装，先把大家最常问的几件事说清楚。</p>
+          <div class="faq__help">
+            <img src="./mascot.svg" width="420" height="440" alt="" aria-hidden="true">
+            <div>
+              <strong>还是有点好奇？</strong>
+              <p>v1.0.0 是离线单人版：不用账号、不加好友、也没有云端。先下载装进手机，进草原亲手试一圈最快。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq__list reveal">
+          <details class="faq__item" open>
+            <summary>
+              <span class="faq__q">需要联网、登录或加好友吗？</span>
+              <span class="faq__icon" aria-hidden="true"><svg><use href="#i-close"/></svg></span>
+            </summary>
+            <div class="faq__a">不需要。v1.0.0 是<strong>纯离线单人体验</strong>：无需账号、登录、好友或云存档，打开就能造。目前没有任何联网玩法，也不支持云同步；数据层为未来可能的在线功能做了预留，但当前版本不含这些功能。</div>
+          </details>
+          <details class="faq__item">
+            <summary>
+              <span class="faq__q">下载和游玩收费吗？</span>
+              <span class="faq__icon" aria-hidden="true"><svg><use href="#i-close"/></svg></span>
+            </summary>
+            <div class="faq__a">v1.0.0 <strong>可以免费下载安装</strong>，不需要购买激活。页面上的 APK 就是安装包，下载后离线可玩。</div>
+          </details>
+          <details class="faq__item">
+            <summary>
+              <span class="faq__q">支持 iPhone、电脑或网页版吗？</span>
+              <span class="faq__icon" aria-hidden="true"><svg><use href="#i-close"/></svg></span>
+            </summary>
+            <div class="faq__a">目前只提供 <strong>Android APK</strong>，支持 Android 8.0 及以上手机，横屏触控游玩；暂不支持 iPhone、iPad、Windows、macOS 或网页版。</div>
+          </details>
+          <details class="faq__item">
+            <summary>
+              <span class="faq__q">有血条、饥饿值或死亡吗？</span>
+              <span class="faq__icon" aria-hidden="true"><svg><use href="#i-close"/></svg></span>
+            </summary>
+            <div class="faq__a">没有。这里没有生命值、饥饿值，也没有死亡惩罚。机器会因超载或猛撞而<strong>局部断裂</strong>，但那只是物理实验的一部分——你可以放心地试飞和“拆家”。</div>
+          </details>
+          <details class="faq__item">
+            <summary>
+              <span class="faq__q">能造多大的机器？</span>
+              <span class="faq__icon" aria-hidden="true"><svg><use href="#i-close"/></svg></span>
+            </summary>
+            <div class="faq__a">零件可以自由拼装；同朝向的喷射器会自动合并，最大 <strong>15×15×15</strong>，储罐容量按体积叠加，没有固定上限。更大的机器还能用对接器把多个模块锁成一体。</div>
+          </details>
+          <details class="faq__item">
+            <summary>
+              <span class="faq__q">草原之外还有别的星球或地形吗？</span>
+              <span class="faq__icon" aria-hidden="true"><svg><use href="#i-close"/></svg></span>
+            </summary>
+            <div class="faq__a">v1.0.0 开放一片<strong>平坦的草原大陆</strong>，可以自由走动、开车、试飞；地形改造和太空内容尚未加入。当前版本的重点，是把机器造出来、开起来。</div>
+          </details>
+          <details class="faq__item">
+            <summary>
+              <span class="faq__q">存档在哪里？换手机能带走吗？</span>
+              <span class="faq__icon" aria-hidden="true"><svg><use href="#i-close"/></svg></span>
+            </summary>
+            <div class="faq__a">世界、蓝图与进度都保存在<strong>本机</strong>，不需要账号或云端。v1.0.0 不提供云备份或跨设备同步；卸载应用或清除应用数据前，请留意本地数据。</div>
+          </details>
+          <details class="faq__item">
+            <summary>
+              <span class="faq__q">安装时提示“未知来源”怎么办？</span>
+              <span class="faq__icon" aria-hidden="true"><svg><use href="#i-close"/></svg></span>
+            </summary>
+            <div class="faq__a">这是 Android 对第三方 APK 的常规提示。按系统指引，在设置中临时允许正在使用的浏览器或文件管理器「安装未知应用」，再返回继续安装即可；安装完成后可以关闭该权限。若提示解析失败，请确认系统为 Android 8.0 及以上，并重新下载完整安装包。请只安装来自可信来源的 APK。</div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================ FOOTER ============================ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <a href="#top" aria-label="方块造物：拼装工坊，回到顶部">
+            <img src="./logo-light.svg" width="980" height="300" alt="方块造物：拼装工坊">
+          </a>
+          <p>一款把积木、机械和一点物理课装进口袋的 3D 体素 DIY 工程沙盒。拼出你的第一台机器，然后开进阳光里。</p>
+          <span class="footer__badge"><i></i>v1.0.0 · Android 8.0+ · 离线单人</span>
+        </div>
+        <nav class="footer__col" aria-label="页面导航">
+          <h3>逛逛</h3>
+          <a href="#features">好玩在哪</a>
+          <a href="#gallery">先看画面</a>
+          <a href="#howto">怎么玩</a>
+          <a href="#faq">常见问题</a>
+        </nav>
+        <div class="footer__col">
+          <h3>获取</h3>
+          <a href="./BlockWorks-v1.0.0.apk" download data-apk-link>免费下载 APK</a>
+          <a href="#install">安装说明</a>
+          <a href="#download">下载凭证</a>
+          <span>APK · Android 8.0+</span>
+        </div>
+        <div class="footer__col footer__col--ver">
+          <h3>版本</h3>
+          <span>v1.0.0 · 正式版</span>
+          <span>横屏 · 触控 · 离线单人</span>
+          <span>无需登录 / 无云端</span>
+          <a href="#top">回到顶部 ↑</a>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© 2027 方块造物：拼装工坊 · BLOCKWORKS</span>
+        <span class="footer__legal">
+          <span>用方块和阳光拼成</span>
+          <span>Android 是 Google LLC 的商标</span>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================ LIGHTBOX ============================ -->
+  <dialog class="lightbox" id="lightbox" aria-labelledby="lightbox-title">
+    <div class="lightbox__inner">
+      <button class="lightbox__close" type="button" data-lightbox-close aria-label="关闭大图">
+        <svg aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+      <button class="lightbox__nav lightbox__nav--prev" type="button" data-lightbox-prev aria-label="上一张">
+        <svg aria-hidden="true"><use href="#i-prev"/></svg>
+      </button>
+      <button class="lightbox__nav lightbox__nav--next" type="button" data-lightbox-next aria-label="下一张">
+        <svg aria-hidden="true"><use href="#i-next"/></svg>
+      </button>
+      <div class="lightbox__media">
+        <img id="lightbox-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="">
+      </div>
+      <div class="lightbox__bar">
+        <div class="lightbox__copy">
+          <div class="lightbox__title" id="lightbox-title"></div>
+          <p class="lightbox__caption" id="lightbox-caption"></p>
+        </div>
+        <span class="lightbox__count" id="lightbox-count" aria-live="polite"></span>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="./main.js" defer></script>
+</body>
+</html>
